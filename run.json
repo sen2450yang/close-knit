@@ -1,0 +1,51 @@
+{
+  "data_source": "Sprites connector · NASA NeoWs",
+  "fetched_utc": "2026-12-26T12:12:03+00:00",
+  "python": "3.14.8",
+  "agent_commit": "142726b2c82c639c351c7ed244734e4808f4a437",
+  "catalog_sha256": "9147e7cd602eb422083300ecea5446f5b40e5abb215138c91ace0687c4f0039e",
+  "counts": {
+    "encounters": 32,
+    "individual_matches": 70,
+    "sets": 7,
+    "assignments_checked": 114360
+  },
+  "checks_by_day": [
+    {
+      "day": "2026-12-25",
+      "same_day": 5,
+      "assignments": 120
+    },
+    {
+      "day": "2026-12-26",
+      "same_day": 5,
+      "assignments": 120
+    },
+    {
+      "day": "2026-12-27",
+      "same_day": 6,
+      "assignments": 720
+    },
+    {
+      "day": "2026-12-28",
+      "same_day": 7,
+      "assignments": 2520
+    },
+    {
+      "day": "2026-12-29",
+      "same_day": 3,
+      "assignments": 95040
+    },
+    {
+      "day": "2026-12-30",
+      "same_day": 2,
+      "assignments": 15120
+    },
+    {
+      "day": "2026-12-31",
+      "same_day": 4,
+      "assignments": 720
+    }
+  ],
+  "note": "Project record of one run and a separate local verification. This is not an attestation from Fly.io or NASA."
+}

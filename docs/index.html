@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f4e8">
+  <meta name="description" content="Knit a real asteroid into a holiday card. Choose one of seven winter dates or let the agent find five different asteroids for five friends.">
+  <meta property="og:title" content="Close Knit · Five friends, five different asteroids">
+  <meta property="og:description" content="A holiday gift agent on Fly Sprites turns real NASA flybys into knitted cards. Make a card or print a set of five.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sen2450yang.github.io/close-knit/">
+  <meta property="og:image" content="https://sen2450yang.github.io/close-knit/cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Two winter cards with knitted sweaters and asteroid motifs.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self' data: blob:; font-src 'self'; style-src 'self'; script-src 'self'">
+  <title>Close Knit · Asteroid holiday cards</title>
+  <link rel="icon" href="assets/meteor.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fraunces-latin-full-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="winter.css">
+  <script defer src="weave.js"></script>
+  <script defer src="match.js"></script>
+  <script defer src="post.js"></script>
+</head>
+<body>
+  <a href="#workbench" class="skip" data-words="skip">Make a card</a>
+  <header class="shell mast">
+    <span class="wordmark"><svg aria-hidden="true"><use href="assets/stitches.svg#meteor"/></svg>Close Knit</span>
+    <nav>
+      <button id="story" type="button" disabled><span data-words="how">How it works</span></button>
+      <a href="https://github.com/sen2450yang/close-knit" target="_blank" rel="noopener"><span data-words="code">Code</span><svg aria-hidden="true"><use href="assets/stitches.svg#arrow-up-right"/></svg></a>
+      <button id="lang" type="button" lang="zh-Hans" disabled>中文</button>
+    </nav>
+  </header>
+  <main class="shell stage" id="workbench">
+    <div class="pitch">
+      <div class="kicker"><svg aria-hidden="true"><use href="assets/stitches.svg#snowflake"/></svg><span data-words="winter">Holiday post &nbsp; / &nbsp; Winter 2026</span></div>
+      <h1><span data-words="titleA">Knit them</span><br><em data-words="titleB">an asteroid.</em></h1>
+      <p class="intro" data-words="intro">Pick a friend. A tiny AI agent finds a real asteroid to match and knits its flyby into a holiday card.</p>
+    </div>
+    <section class="studio" aria-label="Card preview" id="studio">
+      <div class="paper">
+        <canvas id="art" width="1200" height="1500" role="img" aria-label="Preparing a card"></canvas>
+        <div id="loading" role="status">Sorting the yarn…</div>
+      </div>
+      <div class="under">
+        <button id="back" type="button" disabled aria-label="Previous match"><svg aria-hidden="true"><use href="assets/stitches.svg#chevron-left"/></svg></button>
+        <button id="why" type="button" disabled><span id="caption">View pairing</span><svg aria-hidden="true"><use href="assets/stitches.svg#arrow-narrow-right"/></svg></button>
+        <button id="forward" type="button" disabled aria-label="Next match"><svg aria-hidden="true"><use href="assets/stitches.svg#chevron-right"/></svg></button>
+      </div>
+    </section>
+    <fieldset class="controls" id="controls" disabled>
+      <legend class="sr" data-words="skip">Make a card</legend>
+      <div class="mode" role="group" id="modes" aria-label="Number of cards">
+        <button id="solo" type="button" aria-pressed="true"><svg aria-hidden="true"><use href="assets/stitches.svg#needle-thread"/></svg><span data-words="solo">One card</span></button>
+        <button id="party" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="assets/stitches.svg#gift"/></svg><span data-words="party">A set of five</span></button>
+      </div>
+      <div class="person">
+        <label for="brief" id="who">Who is it for?</label>
+        <span class="drop"><select id="brief"></select><svg aria-hidden="true"><use href="assets/stitches.svg#chevron-down"/></svg></span>
+        <p id="setinfo" hidden></p>
+      </div>
+      <div class="dates">
+        <div class="row"><span id="when" data-words="when">December 2026</span><span id="howMany"></span></div>
+        <div class="week" id="week" role="group" aria-labelledby="when"></div>
+      </div>
+      <div class="name">
+        <label for="recipient"><span data-words="name">Name on the card</span> <small data-words="optional">Optional</small></label>
+        <input id="recipient" type="text" autocomplete="off" maxlength="24" placeholder="For you" spellcheck="false" aria-describedby="privacy">
+      </div>
+      <div class="save">
+        <button id="download" type="button"><svg aria-hidden="true"><use href="assets/stitches.svg#download"/></svg><span id="saveLabel">Save card</span></button>
+        <button id="share" type="button"><svg aria-hidden="true"><use id="shareIcon" href="assets/stitches.svg#link"/></svg><span data-words="link">Copy link</span></button>
+      </div>
+      <p id="privacy" data-words="privacy">Names stay on this device. Links leave them out.</p>
+      <div class="sr" aria-live="polite" id="description"></div>
+    </fieldset>
+    <noscript>Enable JavaScript to render the cards locally.</noscript>
+  </main>
+  <footer class="shell">
+    <span><span data-words="by">Made by</span> LedgerLensLab</span>
+    <span class="facts"><a href="https://api.nasa.gov/" target="_blank" rel="noopener">NASA NeoWs</a><span aria-hidden="true">/</span><a href="https://fly.io/hackmas/" target="_blank" rel="noopener">Fly.io Hack-mas</a></span>
+  </footer>
+  <p class="toast" id="notice" role="status"></p>
+  <dialog id="details" aria-labelledby="detailTitle">
+    <div class="book">
+      <div class="row">
+        <span class="kicker"><svg aria-hidden="true"><use href="assets/stitches.svg#needle-thread"/></svg><span id="topic">Matching notes</span></span>
+        <button type="button" id="shut" aria-label="Close"><svg aria-hidden="true"><use href="assets/stitches.svg#x"/></svg></button>
+      </div>
+      <h2 id="detailTitle"></h2>
+      <div id="explanation"></div>
+      <a id="go" href="https://github.com/sen2450yang/close-knit" target="_blank" rel="noopener"><span id="goLabel">See the code</span><svg aria-hidden="true"><use href="assets/stitches.svg#arrow-up-right"/></svg></a>
+    </div>
+  </dialog>
+</body>
+</html>
