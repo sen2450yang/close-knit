@@ -1,0 +1,10 @@
+.models/
+.venv/
+__pycache__/
+*.pyc
+.env*
+*.log
+*.pem
+*.key
+*.dpapi
+test-output/
